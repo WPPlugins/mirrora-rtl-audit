@@ -1,0 +1,96 @@
+/* Mirrora RTL Audit – report screen. Logical properties only. */
+
+.rtld-wrap .rtld-intro { max-inline-size: 760px; font-size: 14px; }
+
+.rtld-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-block: 16px;
+}
+
+.rtld-actions form { margin: 0; }
+.rtld-meta { color: #50575e; }
+
+.rtld-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 12px;
+	margin-block: 12px 20px;
+}
+
+.rtld-card {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 14px 16px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-inline-start: 4px solid var(--rtld-c, #1d2327);
+	border-radius: 4px;
+}
+
+.rtld-card__num { font-size: 26px; font-weight: 700; line-height: 1.1; }
+.rtld-card__label { color: #50575e; }
+.rtld-card--high { --rtld-c: #d63638; }
+.rtld-card--medium { --rtld-c: #dba617; }
+.rtld-card--low { --rtld-c: #2271b1; }
+.rtld-card--covered { --rtld-c: #00a32a; }
+
+.rtld-filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin-block-end: 10px;
+}
+
+.rtld-filters input[type="search"] { min-inline-size: 260px; }
+.rtld-check { display: inline-flex; gap: 4px; align-items: center; }
+.rtld-count { margin-inline-start: auto; color: #50575e; }
+
+.rtld-table td { vertical-align: top; }
+/* Zebra follows visible rows (set in report.js), not nth-child. */
+.rtld-table.striped > tbody > tr { background-color: transparent; }
+.rtld-table.striped > tbody > tr.rtld-alt { background-color: #f6f7f7; }
+.rtld-table code {
+	display: inline-block;
+	max-inline-size: 100%;
+	overflow-wrap: anywhere;
+	direction: ltr; /* CSS is always LTR text. */
+	unicode-bidi: isolate;
+	background: #f6f7f7;
+}
+
+.rtld-path { font-size: 11px; }
+.rtld-why { margin: 4px 0 0; color: #50575e; font-size: 12px; }
+.rtld-fix code { background: #edfaef; }
+.rtld-copy { margin-inline-start: 6px; }
+
+.rtld-sev {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 999px;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.rtld-sev--high { background: #d63638; }
+.rtld-sev--medium { background: #8a6100; }
+.rtld-sev--low { background: #2271b1; }
+
+.rtld-covered {
+	display: block;
+	margin-block-start: 4px;
+	color: #007017;
+	font-size: 11px;
+}
+
+.rtld-clean {
+	padding: 16px;
+	background: #edfaef;
+	border-inline-start: 4px solid #00a32a;
+	font-size: 14px;
+}

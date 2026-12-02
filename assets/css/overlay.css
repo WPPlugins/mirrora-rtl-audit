@@ -1,0 +1,222 @@
+/* Mirrora RTL Audit – overlay. Uses logical properties so the panel itself works in both directions. */
+
+#wpadminbar .rtld-ab-badge {
+	display: inline-block;
+	margin-inline-start: 6px;
+	padding: 0 5px;
+	border-radius: 3px;
+	background: #d63638;
+	color: #fff;
+	font-size: 10px;
+	line-height: 16px;
+	font-weight: 600;
+}
+
+#rtld-layer {
+	position: absolute;
+	inset-block-start: 0;
+	/* Boxes are positioned with physical coordinates from getBoundingClientRect(). */
+	left: 0;
+	inline-size: 0;
+	block-size: 0;
+	z-index: 2147483000;
+	pointer-events: none;
+}
+
+#rtld-layer .rtld-box {
+	position: absolute;
+	box-sizing: border-box;
+	border: 2px solid var(--rtld-c);
+	background: color-mix(in srgb, var(--rtld-c) 10%, transparent);
+	border-radius: 2px;
+}
+
+#rtld-layer .rtld-box::after {
+	content: attr(data-index);
+	position: absolute;
+	inset-block-start: -2px;
+	inset-inline-start: -2px;
+	padding: 0 4px;
+	background: var(--rtld-c);
+	color: #fff;
+	font: 600 10px/16px system-ui, sans-serif;
+}
+
+#rtld-layer .rtld-box--page { background: none; }
+
+/* White on the medium yellow is unreadable. */
+#rtld-layer .rtld-box.rtld-sev-medium::after { color: #1d2327; }
+
+.rtld-sev-high { --rtld-c: #d63638; }
+.rtld-sev-medium { --rtld-c: #dba617; }
+.rtld-sev-low { --rtld-c: #2271b1; }
+
+.rtld-flash {
+	outline: 3px solid #d63638 !important;
+	outline-offset: 2px !important;
+	transition: outline-color .3s;
+}
+
+#rtld-panel {
+	all: initial;
+	position: fixed;
+	inset-block-end: 16px;
+	inset-inline-end: 16px;
+	z-index: 2147483001;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	inline-size: min(380px, calc(100vw - 32px));
+	max-block-size: min(70vh, 640px);
+	background: #fff;
+	color: #1d2327;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+	font: 13px/1.45 system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+	text-align: start;
+	overflow: hidden;
+}
+
+#rtld-panel.rtld-panel--preview {
+	inset-inline: 16px auto;
+}
+
+#rtld-panel *,
+#rtld-panel *::before,
+#rtld-panel *::after {
+	box-sizing: border-box;
+	font: inherit;
+	color: inherit;
+}
+
+#rtld-panel .rtld-head {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	background: #1d2327;
+	color: #fff;
+}
+
+#rtld-panel .rtld-head strong { font-weight: 700; }
+#rtld-panel .rtld-total { margin-inline-start: auto; opacity: .8; }
+
+#rtld-panel .rtld-icon-btn {
+	all: unset;
+	cursor: pointer;
+	inline-size: 24px;
+	text-align: center;
+	font-size: 18px;
+	line-height: 24px;
+	border-radius: 4px;
+}
+
+#rtld-panel .rtld-icon-btn:focus-visible,
+#rtld-panel button:focus-visible,
+#rtld-panel a:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+/* Sits on the dark header. */
+#rtld-panel .rtld-icon-btn:focus-visible { outline-color: #72aee6; }
+
+#rtld-panel.is-collapsed .rtld-body,
+#rtld-panel.is-collapsed .rtld-foot { display: none; }
+
+#rtld-panel .rtld-body {
+	padding: 10px 12px;
+	overflow: auto;
+}
+
+#rtld-panel .rtld-note {
+	margin: 0 0 8px;
+	color: #50575e;
+	font-size: 12px;
+}
+
+#rtld-panel .rtld-ok { margin: 8px 0; font-weight: 600; color: #007017; }
+
+#rtld-panel .rtld-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-block-end: 10px;
+}
+
+#rtld-panel .rtld-chip {
+	all: unset;
+	cursor: pointer;
+	display: inline-flex;
+	gap: 6px;
+	align-items: center;
+	padding: 3px 8px;
+	border: 1px solid var(--rtld-c);
+	border-radius: 999px;
+	font-size: 12px;
+}
+
+#rtld-panel .rtld-chip b { font-weight: 700; color: var(--rtld-c); }
+#rtld-panel .rtld-chip.rtld-sev-medium b { color: #8a6100; }
+#rtld-panel .rtld-chip.is-off { opacity: .45; text-decoration: line-through; }
+
+#rtld-panel .rtld-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+#rtld-panel .rtld-item {
+	all: unset;
+	cursor: pointer;
+	display: flex;
+	gap: 8px;
+	inline-size: 100%;
+	padding: 7px 4px;
+	border-block-end: 1px solid #f0f0f1;
+}
+
+#rtld-panel .rtld-item:hover { background: #f6f7f7; }
+
+#rtld-panel .rtld-dot {
+	flex: none;
+	inline-size: 8px;
+	block-size: 8px;
+	margin-block-start: 5px;
+	border-radius: 50%;
+	background: var(--rtld-c);
+}
+
+#rtld-panel .rtld-num { flex: none; min-inline-size: 1.5em; color: #50575e; font-size: 12px; }
+#rtld-panel .rtld-item__body { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+#rtld-panel .rtld-item__help { color: #50575e; font-size: 12px; }
+
+#rtld-panel code {
+	display: block;
+	overflow-wrap: anywhere;
+	font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	color: #3c434a;
+	unicode-bidi: plaintext;
+}
+
+#rtld-panel .rtld-foot {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 10px 12px;
+	border-block-start: 1px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+#rtld-panel .rtld-btn {
+	all: unset;
+	cursor: pointer;
+	padding: 4px 10px;
+	border: 1px solid #2271b1;
+	border-radius: 4px;
+	color: #2271b1;
+	font-size: 12px;
+}
+
+#rtld-panel .rtld-btn:hover { background: #2271b1; color: #fff; }
